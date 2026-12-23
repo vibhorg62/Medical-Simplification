@@ -1,0 +1,7 @@
+torch>=2.3.0
+transformers>=4.46.0
+peft>=0.13.0
+accelerate>=1.0.0
+safetensors>=0.4.3
+spaces>=0.30.0
+gradio>=5.9.1

@@ -1,0 +1,24 @@
+services:
+  - type: web
+    name: medsimplify-api
+    runtime: python
+    plan: free
+    rootDir: backend
+    buildCommand: pip install -r requirements-remote.txt
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /health
+    envVars:
+      - key: REMOTE_MODEL_URL
+        sync: false
+      - key: REMOTE_API_TYPE
+        value: gradio
+      - key: REMOTE_MODEL_NAME
+        value: Qwen/Qwen2.5-3B-Instruct + QLoRA (best_model)
+      - key: REMOTE_MODEL_TYPE
+        value: Fine-Tuned Qwen-2.5-3B-Instruct (QLoRA, Med-EASi)
+      - key: MAX_NEW_TOKENS
+        value: "160"
+      - key: USE_LEXICON_POSTPROCESS
+        value: "false"
+      - key: REMOTE_TIMEOUT_SECONDS
+        value: "120"
