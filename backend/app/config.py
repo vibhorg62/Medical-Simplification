@@ -17,6 +17,8 @@ class Settings(BaseSettings):
     REMOTE_API_TYPE: str = "auto"
     REMOTE_MODEL_NAME: str = ""
     REMOTE_MODEL_TYPE: str = ""
+    # Optional free HF Read token so ZeroGPU uses your account quota instead of shared cloud IP quota
+    HF_TOKEN: str = ""
     REMOTE_TIMEOUT_SECONDS: int = 120
 
     # Prompt prefix (empty for BART and Qwen chat-template; use task instruction for FLAN-T5/T5)

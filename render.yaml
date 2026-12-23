@@ -10,6 +10,8 @@ services:
     envVars:
       - key: REMOTE_MODEL_URL
         sync: false
+      - key: HF_TOKEN
+        sync: false
       - key: REMOTE_API_TYPE
         value: gradio
       - key: REMOTE_MODEL_NAME

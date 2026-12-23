@@ -169,10 +169,15 @@ class ModelManager:
             self.load_error = f"Remote model server unreachable ({self.remote_url}): {e}"
             logger.error(self.load_error)
 
+    def _gradio_headers(self) -> Dict[str, str]:
+        token = (settings.HF_TOKEN or "").strip()
+        return {"Authorization": f"Bearer {token}"} if token else {}
+
     def _load_remote_gradio(self) -> None:
         try:
             logger.info(f"Checking Hugging Face Gradio Space at '{self.remote_url}'...")
-            with httpx.Client(timeout=25.0, follow_redirects=True) as client:
+            headers = self._gradio_headers()
+            with httpx.Client(timeout=25.0, follow_redirects=True, headers=headers) as client:
                 info_resp = client.get(f"{self.remote_url}/gradio_api/info")
                 info_resp.raise_for_status()
                 info = info_resp.json()
@@ -218,7 +223,8 @@ class ModelManager:
 
     def _simplify_remote_gradio(self, trimmed_text: str) -> str:
         try:
-            with httpx.Client(timeout=float(settings.REMOTE_TIMEOUT_SECONDS), follow_redirects=True) as client:
+            headers = self._gradio_headers()
+            with httpx.Client(timeout=float(settings.REMOTE_TIMEOUT_SECONDS), follow_redirects=True, headers=headers) as client:
                 start_resp = client.post(
                     f"{self.remote_url}/gradio_api/call/simplify_text",
                     json={"data": [trimmed_text, settings.MAX_NEW_TOKENS]},
